@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>MARIA'S SHOP</title>
+    <link rel="stylesheet" href="assy.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>MARIA'S SHOP CALCULATOR</h1>
+
+        <div class="input-group">
+            <label for="bread">Bread (3,000 UGX):</label>
+            <input type="number" id="bread" placeholder="Enter quantity">
+        </div>
+
+        <div class="input-group">
+            <label for="milk">Milk (2,500 UGX):</label>
+            <input type="number" id="milk" placeholder="Enter quantity">
+        </div>
+
+        <div class="input-group">
+            <label for="eggs">Eggs (500 UGX each):</label>
+            <input type="number" id="eggs" placeholder="Enter quantity">
+        </div>
+
+        <button onclick="calculateTotal()">Calculate Total</button>
+
+        <div id="result"></div>
+    </div>
+
+    <!-- JavaScript Part (Embedded in HTML) -->
+    <script>
+        function calculateTotal() {
+            let breadQty = document.getElementById("bread").value;
+            let milkQty = document.getElementById("milk").value;
+            let eggsQty = document.getElementById("eggs").value;
+
+            // Validate input
+            if (breadQty === "" || milkQty === "" || eggsQty === "") {
+                document.getElementById("result").innerHTML = 
+                    "<p class='error'>Please fill in all fields.</p>";
+                return;
+            }
+
+            // Convert to numbers
+            breadQty = Number(breadQty);
+            milkQty = Number(milkQty);
+            eggsQty = Number(eggsQty);
+
+            // Check for negative or invalid inputs
+            if (breadQty < 0 || milkQty < 0 || eggsQty < 0) {
+                document.getElementById("result").innerHTML = 
+                    "<p class='error'>Quantities cannot be negative.</p>";
+                return;
+            }
+
+            // Prices
+            const breadPrice = 3000;
+            const milkPrice = 2500;
+            const eggPrice = 500;
+
+            // Calculate total
+            const total =
+                (breadQty * breadPrice) +
+                (milkQty * milkPrice) +
+                (eggsQty * eggPrice);
+
+            // Display result
+            document.getElementById("result").innerHTML =
+                <p class='success'>Total Amount Payable: <strong>${total.toLocaleString()} UGX</strong></p>;
+        }
+    </script>
+
+</body>
+</html>
+
